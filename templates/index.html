@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>{{ t('dashboard') }}</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ total }}</div>
+            <div class="stat-label">{{ t('total_tasks') }}</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, var(--success) 0%, #059669 100%);">
+            <div class="stat-number">{{ completed }}</div>
+            <div class="stat-label">{{ t('completed') }}</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);">
+            <div class="stat-number">{{ pending }}</div>
+            <div class="stat-label">{{ t('pending') }}</div>
+        </div>
+    </div>
+
+    <!-- Add Task Form -->
+    <div class="add-task-form">
+        <h2>➕ {{ t('add_new_task') }}</h2>
+        <form action="/add" method="post">
+            <div class="form-group">
+                <label for="title">{{ t('task_title') }} *</label>
+                <input type="text" id="title" name="title" placeholder="{{ t('task_placeholder') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">{{ t('description') }}</label>
+                <textarea id="description" name="description" placeholder="{{ t('desc_placeholder') }}"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="priority">{{ t('priority') }}</label>
+                    <select id="priority" name="priority">
+                        <option value="high">{{ t('high') }}</option>
+                        <option value="medium" selected>{{ t('medium') }}</option>
+                        <option value="low">{{ t('low') }}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="due_date">{{ t('due_date') }}</label>
+                    <input type="date" id="due_date" name="due_date">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">✨ {{ t('add_task') }}</button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    {% if tasks %}
+        <ul class="task-list">
+            {% for task in tasks %}
+                <li class="task-item {% if task.done %}completed{% endif %}">
+                    <div class="task-header">
+                        <div class="task-title">{{ task.title }}</div>
+                        <div class="task-details">
+                            <span class="task-priority priority-{{ task.priority }}">
+                                {{ t(task.priority) }}
+                            </span>
+                            {% if task.due_date %}
+                                <span class="task-due-date">
+                                    📅 {{ t('due') }}: {{ task.due_date }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if task.description %}
+                        <div class="task-description">{{ task.description }}</div>
+                    {% endif %}
+                    <div class="task-actions">
+                        <!-- Complete/Incomplete Button -->
+                        <form action="{{ url_for('complete', task_id=task.id) }}" method="post" style="display: inline;">
+                            <button type="submit" class="btn {% if task.done %}btn-warning{% else %}btn-success{% endif %}" title="{% if task.done %}{{ t('mark_incomplete') }}{% else %}{{ t('complete') }}{% endif %}">
+                                {% if task.done %}
+                                    🔄
+                                {% else %}
+                                    ✅
+                                {% endif %}
+                            </button>
+                        </form>
+
+                        <!-- Edit Button -->
+                        <button class="btn btn-primary edit-task-btn" data-task-id="{{ task.id }}" title="{{ t('edit') }}">
+                            ✏️
+                        </button>
+
+                        <!-- Delete Button -->
+                        <form class="delete-task-form" action="{{ url_for('delete', task_id=task.id) }}" method="post" style="display: inline;" data-confirm-message="{{ t('delete_confirm') }}">
+                            <button type="submit" class="btn btn-danger" title="{{ t('delete') }}">
+                                🗑️
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty-state">
+            <p>{{ t('no_tasks') }}</p>
+            <p>{{ t('add_first_task') }}</p>
+        </div>
+    {% endif %}
+
+    <!-- Edit Task Modal -->
+    <div id="edit-task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ {{ t('edit_task') }}</h2>
+                <button class="close-btn" title="{{ t('close') }}">✖️</button>
+            </div>
+            <form id="edit-task-form" method="post">
+                <div class="form-group">
+                    <label for="edit-title">{{ t('task_title') }} *</label>
+                    <input type="text" id="edit-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">{{ t('description') }}</label>
+                    <textarea id="edit-description" name="description"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-priority">{{ t('priority') }}</label>
+                        <select id="edit-priority" name="priority">
+                            <option value="high">{{ t('high') }}</option>
+                            <option value="medium">{{ t('medium') }}</option>
+                            <option value="low">{{ t('low') }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-due-date">{{ t('due_date') }}</label>
+                        <input type="date" id="edit-due-date" name="due_date">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary">{{ t('cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ t('save_changes') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="auth-form-container">
+        <h1>{{ t('register') }}</h1>
+        <p>{{ t('create_account_text') }}</p>
+        <form action="/register" method="post">
+            <div class="form-group">
+                <label for="username">{{ t('username') }} ({{ t('at_least_3') }})</label>
+                <input type="text" id="username" name="username" placeholder="{{ t('username_register_placeholder') }}" required minlength="3" autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">{{ t('password') }} ({{ t('at_least_6') }})</label>
+                <input type="password" id="password" name="password" placeholder="{{ t('password_register_placeholder') }}" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label for="confirmation">{{ t('confirm_password') }}</label>
+                <input type="password" id="confirmation" name="confirmation" placeholder="{{ t('password_confirm_placeholder') }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary">{{ t('register_button') }}</button>
+        </form>
+        <a href="/login" class="switch-link">{{ t('have_account') }} {{ t('login') }}</a>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const password = document.getElementById('password');
+            const confirmation = document.getElementById('confirmation');
+
+            form.addEventListener('submit', function(event) {
+                if (password.value !== confirmation.value) {
+                    event.preventDefault();
+                    alert("{{ t('confirm_password') }} does not match."); // Simple client-side alert
+                    confirmation.focus();
+                }
+            });
+        });
+    </script>
+{% endblock %}
