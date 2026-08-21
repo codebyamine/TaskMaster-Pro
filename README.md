@@ -1,116 +1,81 @@
-# TaskMaster Pro - CS50x Final Project
+# TaskMaster Pro
 
-#### Video Demo: [Insert Your YouTube URL Here]
+A multilingual task-management web application built with **Python and Flask**. The project focuses on authentication, private task lists, task organization, and a responsive user interface available in English and German.
 
-#### Description:
+![TaskMaster Pro screenshot](screenshot.png)
 
-TaskMaster Pro is a modern, multilingual web-based task management application built as the final project for Harvard’s CS50x course. It features a comprehensive task management system with user authentication, priority levels, due dates, and support for both English and German languages.
+## Highlights
 
-## 🌟 Key Features
+- User registration and login with password hashing through Werkzeug.
+- Private task lists with create, edit, complete, and delete actions.
+- Priority levels, due dates, and a dashboard showing task statistics.
+- English/German interface switching with session-based language preferences.
+- Responsive layout for desktop, tablet, and mobile browsers.
+- SQLite persistence with a simple relational data model.
 
-### Core Functionality
+## Technology stack
 
-- **User Authentication System**
-  - Secure registration with password hashing (Werkzeug)
-  - Login/Logout functionality with session management
-  - Each user has their own private task list
-  - Minimum security requirements: 3+ character username, 6+ character password
-- **Advanced Task Management**
-  - ➕ Create tasks with title, description, priority, and due date
-  - ✏️ Edit existing tasks with beautiful modal interface
-  - ✅ Mark tasks as complete/incomplete with visual feedback
-  - 🗑️ Delete tasks with confirmation dialog
-  - 📊 Real-time statistics dashboard (total, completed, pending tasks)
-  - 🎯 Priority system: High (Red), Medium (Yellow), Low (Green)
-  - 📅 Due date tracking with calendar date picker
-- **Multilingual Support** 🌍
-  - **English (EN)** 🇬🇧 - Full interface translation
-  - **German (DE)** 🇩🇪 - Vollständige deutsche Übersetzung
-  - Easy language switching with visual toggle buttons
-  - Language preference saved in session
-  - All user-facing text translated including flash messages
+| Area | Technologies |
+| --- | --- |
+| Backend | Python 3, Flask |
+| Database | SQLite |
+| Frontend | HTML5, CSS3, JavaScript |
+| Security | Werkzeug password hashing, Flask sessions |
+| UI | CSS Grid, Flexbox, responsive design |
 
-### User Interface
+## Project structure
 
-- Modern gradient design with purple/violet theme
-- Clean, intuitive layout with card-based design
-- Interactive hover effects and smooth transitions
-- Responsive design for mobile, tablet, and desktop
-- Modal-based editing (no page reloads)
-- Visual feedback for all actions with emoji icons
-- Auto-hiding flash messages after 5 seconds
-- Keyboard shortcuts (Ctrl/Cmd + K to focus add task)
-
-## 🛠️ Technology Stack
-
-- **Backend**: Python 3 with Flask framework
-- **Database**: SQLite3 with relational schema
-- **Frontend**: HTML5, CSS3 (Grid, Flexbox, CSS Variables, Animations)
-- **JavaScript**: Vanilla JS for interactivity and form validation
-- **Security**: Werkzeug for password hashing, Flask sessions
-- **Internationalization**: Custom translation system with dictionary-based approach
-
-## 📁 Project Structure
-
-```
+```text
 TaskMaster-Pro/
-│
-├── app.py                  # Main Flask application with translations
-├── project.db              # SQLite database (will be created on first run)
-├── README.md               # This documentation file
-├── README_DE.md            # German documentation (Zusammenfassung)
-│
+├── app.py
 ├── templates/
-│   ├── layout.html         # Base template with navigation & language switcher
-│   ├── index.html          # Main dashboard with task list
-│   ├── login.html          # Login page (multilingual)
-│   └── register.html       # Registration page (multilingual)
-│
-└── static/
-    ├── style.css           # Modern CSS styling with animations
-    └── script.js           # Interactive JavaScript features
+│   ├── layout.html
+│   ├── index.html
+│   ├── login.html
+│   └── register.html
+├── static/
+│   ├── style.css
+│   └── script.js
+├── screenshot.png
+├── README.md
+└── README_DE.md
 ```
 
-## 🖼️ Project Screenshot
-
-![TaskMaster Pro Screenshot](screenshot.png)
-
-## 🚀 Installation & Setup
+## Run locally
 
 ### Prerequisites
 
-- Python 3.7 or higher
-- pip (Python package manager)
-- Modern web browser (Chrome, Firefox, Safari, Edge)
+- Python 3.9 or newer
+- pip
+- A modern web browser
 
-### Step-by-Step Installation
+### Installation
 
-1. **Clone the repository**
-   
-   ```bash
-   git clone https://github.com/your-github/TaskMaster-Pro.git
-   cd TaskMaster-Pro
-   ```
-1. **Install Flask**
-   
-   ```bash
-   pip install flask Werkzeug
-   ```
-1. **Run the application**
-   
-   ```bash
-   python app.py
-   ```
-1. **Open your browser**
-   
-   ```
-   http://127.0.0.1:5000/
-   ```
-1. **First-time setup**
-- The database (`project.db`) will be created automatically
-- Register a new account to get started
-- Choose your preferred language (EN/DE) using the language switcher
+```bash
+git clone https://github.com/codebyamine/TaskMaster-Pro.git
+cd TaskMaster-Pro
+python -m venv .venv
 
-## 💡 Usage Guide
+# macOS/Linux
+source .venv/bin/activate
 
-... (The rest of the usage guide, database schema, design decisions, security features, and other sections from the original content would follow here, but for brevity, I will truncate the rest of the file content in this tool call, as the main goal is to add the image reference.)
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+
+pip install Flask Werkzeug
+python app.py
+```
+
+Open `http://127.0.0.1:5000` in your browser and create a local account. The SQLite database is created when the application starts.
+
+## Learning objectives
+
+This project was built to practise Flask routing, sessions, password hashing, SQLite persistence, server-rendered templates, form handling, responsive CSS, and client-side JavaScript. It also provided practical experience designing a bilingual user experience.
+
+## Status
+
+This is a learning and portfolio project. Future improvements could include automated tests, CSRF protection, production configuration, and deployment documentation.
+
+## Author
+
+**Amine Ghanjfa** — [GitHub](https://github.com/codebyamine) · [LinkedIn](https://www.linkedin.com/in/amine-ghanjfa-82a33833b/)
